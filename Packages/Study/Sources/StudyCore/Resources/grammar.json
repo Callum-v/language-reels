@@ -1,0 +1,3245 @@
+{
+ "version": 1,
+ "lessons": [
+  {
+   "id": "word-order",
+   "order": 1,
+   "title": "Word order: Subject–Verb–Object",
+   "summary": "Chinese sentences go Subject, then Verb, then Object, just like English.",
+   "rule": "The most basic Chinese sentence is built in the same order as English: who does it (subject), what they do (verb), and what it happens to (object). 我喝水 is literally \"I drink water\".\n\nThis is good news for English speakers. Chinese words never change shape: there is no \"drinks\" or \"drank\", no \"I\" versus \"me\" (我 is both), and no \"a\" or \"the\". The word order does all the work, so the order matters a lot.\n\nCommon mistake: putting the object first, as some other languages do. 水我喝 sounds wrong as a plain statement. Also remember that the verb never changes for he, she or they: 他喝, 我喝, 他们喝 all use the same 喝.",
+   "pattern": "Subject + Verb + Object",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "水",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ hē shuǐ.",
+     "english": "I drink water."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "喜欢",
+       "role": "verb"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā xǐhuan chá.",
+     "english": "He likes tea."
+    },
+    {
+     "parts": [
+      {
+       "text": "我们",
+       "role": "subject"
+      },
+      {
+       "text": "吃",
+       "role": "verb"
+      },
+      {
+       "text": "米饭",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒmen chī mǐfàn.",
+     "english": "We eat rice."
+    },
+    {
+     "parts": [
+      {
+       "text": "妈妈",
+       "role": "subject"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "苹果",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Māma mǎi píngguǒ.",
+     "english": "Mom buys apples."
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "学",
+       "role": "verb"
+      },
+      {
+       "text": "汉语",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ xué Hànyǔ.",
+     "english": "You study Chinese."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I drink tea\"?",
+     "choices": [
+      "喝我茶 (Hē wǒ chá)",
+      "我喝茶 (Wǒ hē chá)",
+      "茶喝我 (Chá hē wǒ)"
+     ],
+     "answer": 1,
+     "explanation": "Subject 我, verb 喝, object 茶: the same order as English."
+    },
+    {
+     "prompt": "Which sentence means \"She likes cats\"?",
+     "choices": [
+      "喜欢她猫 (Xǐhuan tā māo)",
+      "猫喜欢她 (Māo xǐhuan tā)",
+      "她喜欢猫 (Tā xǐhuan māo)"
+     ],
+     "answer": 2,
+     "explanation": "她 (she) is the subject, 喜欢 the verb, 猫 (cat) the object. Swapping the order would mean \"The cat likes her\"."
+    },
+    {
+     "prompt": "Does the verb 吃 change for \"he\" versus \"I\"?",
+     "choices": [
+      "No, 我吃 and 他吃 use the same verb",
+      "Only in the past",
+      "Yes, it adds an ending"
+     ],
+     "answer": 0,
+     "explanation": "Chinese verbs never change form for the person, so 我吃 and 他吃 both use 吃."
+    }
+   ]
+  },
+  {
+   "id": "adjective-hen",
+   "order": 2,
+   "title": "Adjectives without 是: use 很",
+   "summary": "Adjectives act like verbs, so you do not say \"is\" — you usually add 很 before them.",
+   "rule": "In English you say \"I am busy\". In Chinese the adjective already carries the meaning \"to be busy\", so you do not add 是. Just say 我很忙, literally \"I very busy\".\n\nYou normally need a degree word in front of the adjective, and the most common one is 很. In a plain statement, 很 is often quite weak and does not really mean \"very\", it just makes the sentence sound complete. Without it, 我忙 sounds like you are comparing: \"I am busy (but others are not)\". If you really mean very, stress 很 or use 非常.\n\nCommon mistake: 我是很忙. Do not mix 是 with an adjective like this. Remember: 是 links nouns, 很 goes with adjectives.",
+   "pattern": "Subject + 很 + Adjective",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "很",
+       "role": "adverb"
+      },
+      {
+       "text": "忙",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ hěn máng.",
+     "english": "I am busy."
+    },
+    {
+     "parts": [
+      {
+       "text": "她",
+       "role": "subject"
+      },
+      {
+       "text": "很",
+       "role": "adverb"
+      },
+      {
+       "text": "漂亮",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā hěn piàoliang.",
+     "english": "She is pretty."
+    },
+    {
+     "parts": [
+      {
+       "text": "今天",
+       "role": "subject"
+      },
+      {
+       "text": "很",
+       "role": "adverb"
+      },
+      {
+       "text": "冷",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Jīntiān hěn lěng.",
+     "english": "Today is cold."
+    },
+    {
+     "parts": [
+      {
+       "text": "水",
+       "role": "subject"
+      },
+      {
+       "text": "很",
+       "role": "adverb"
+      },
+      {
+       "text": "热",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Shuǐ hěn rè.",
+     "english": "The water is hot."
+    },
+    {
+     "parts": [
+      {
+       "text": "这个菜",
+       "role": "subject"
+      },
+      {
+       "text": "很",
+       "role": "adverb"
+      },
+      {
+       "text": "好吃",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhège cài hěn hǎochī.",
+     "english": "This dish is tasty."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I am tall\"?",
+     "choices": [
+      "我高很 (Wǒ gāo hěn)",
+      "我是高 (Wǒ shì gāo)",
+      "我很高 (Wǒ hěn gāo)"
+     ],
+     "answer": 2,
+     "explanation": "Use 很 before the adjective, with no 是."
+    },
+    {
+     "prompt": "What is the job of 很 in 她很忙?",
+     "choices": [
+      "It always means \"extremely\"",
+      "It means \"is\"",
+      "It makes the sentence complete; it is often a light \"very\""
+     ],
+     "answer": 2,
+     "explanation": "In a simple statement 很 is usually weak. It is the normal linker before an adjective."
+    },
+    {
+     "prompt": "Which sentence is wrong?",
+     "choices": [
+      "他很高 (Tā hěn gāo)",
+      "他是很高 (Tā shì hěn gāo)",
+      "天气很冷 (Tiānqì hěn lěng)"
+     ],
+     "answer": 1,
+     "explanation": "Do not use 是 before an adjective. Say 他很高."
+    }
+   ]
+  },
+  {
+   "id": "shi-to-be",
+   "order": 3,
+   "title": "是: to be (nouns only)",
+   "summary": "Use 是 to say A is B, when B is a noun.",
+   "rule": "是 (shì) works like \"am / is / are\" in English, but only when you link two nouns or noun phrases: 我是学生 \"I am a student\". It is the same for every person, so there is no \"am, is, are\" to choose between.\n\nThe pattern is A + 是 + B, where B names what A is: a job, a nationality, a thing, or a day. In English you add \"a\" or \"the\"; in Chinese you simply leave them out.\n\nCommon mistakes: using 是 before an adjective (say 我很忙, not 我是忙), and using 是 for location (say 我在家, not 我是在家). Think of 是 as an equals sign between two nouns.",
+   "pattern": "A + 是 + Noun",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "学生",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ shì xuésheng.",
+     "english": "I am a student."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "我的朋友",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā shì wǒ de péngyou.",
+     "english": "He is my friend."
+    },
+    {
+     "parts": [
+      {
+       "text": "这",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "水",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhè shì shuǐ.",
+     "english": "This is water."
+    },
+    {
+     "parts": [
+      {
+       "text": "我们",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "中国人",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒmen shì Zhōngguórén.",
+     "english": "We are Chinese people."
+    },
+    {
+     "parts": [
+      {
+       "text": "今天",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "星期一",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Jīntiān shì xīngqīyī.",
+     "english": "Today is Monday."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "Which sentence is correct?",
+     "choices": [
+      "我是老师 (Wǒ shì lǎoshī)",
+      "我很老师 (Wǒ hěn lǎoshī)",
+      "我老师是 (Wǒ lǎoshī shì)"
+     ],
+     "answer": 0,
+     "explanation": "A + 是 + noun: 我是老师 means \"I am a teacher\"."
+    },
+    {
+     "prompt": "Which one should NOT use 是?",
+     "choices": [
+      "This is water",
+      "She is happy (开心 kāixīn, an adjective)",
+      "He is a doctor"
+     ],
+     "answer": 1,
+     "explanation": "Adjectives use 很, not 是: 她很开心."
+    },
+    {
+     "prompt": "Do you need a word for \"a\" in 我是学生?",
+     "choices": [
+      "Only for people",
+      "No, Chinese has no \"a\" or \"the\"",
+      "Yes, always"
+     ],
+     "answer": 1,
+     "explanation": "Chinese has no articles, so 我是学生 already means \"I am a student\"."
+    }
+   ]
+  },
+  {
+   "id": "you-have",
+   "order": 4,
+   "title": "有: to have / there is",
+   "summary": "有 means \"to have\", and also \"there is / there are\".",
+   "rule": "有 (yǒu) is the verb \"to have\": 我有一个哥哥 \"I have an older brother\". It does not change for any person, and the object comes after it as usual.\n\nIt is also how you say \"there is / there are\". Put the place first, then 有, then the thing: 桌子上有一本书 \"On the table there is a book\". Here the place acts as the topic of the sentence, so no \"there\" word is needed.\n\nThe opposite is 没有 (not 不有), covered in the lesson on 不 and 没. Also notice that when you say how many, you need a measure word, such as 个 or 本, between the number and the noun.",
+   "pattern": "Subject + 有 + Object  /  Place + 有 + Thing",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "一",
+       "role": "other"
+      },
+      {
+       "text": "个",
+       "role": "measure"
+      },
+      {
+       "text": "哥哥",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ yǒu yí ge gēge.",
+     "english": "I have an older brother."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "很多",
+       "role": "adjective"
+      },
+      {
+       "text": "朋友",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā yǒu hěn duō péngyou.",
+     "english": "He has many friends."
+    },
+    {
+     "parts": [
+      {
+       "text": "桌子上",
+       "role": "place"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "一",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhuōzi shàng yǒu yì běn shū.",
+     "english": "There is a book on the table."
+    },
+    {
+     "parts": [
+      {
+       "text": "我家",
+       "role": "subject"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "四",
+       "role": "other"
+      },
+      {
+       "text": "个",
+       "role": "measure"
+      },
+      {
+       "text": "人",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ jiā yǒu sì ge rén.",
+     "english": "There are four people in my family."
+    },
+    {
+     "parts": [
+      {
+       "text": "教室里",
+       "role": "place"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "很多",
+       "role": "adjective"
+      },
+      {
+       "text": "学生",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Jiàoshì lǐ yǒu hěn duō xuésheng.",
+     "english": "There are many students in the classroom."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I have a cat\"?",
+     "choices": [
+      "我是一只猫 (Wǒ shì yì zhī māo)",
+      "我在一只猫 (Wǒ zài yì zhī māo)",
+      "我有一只猫 (Wǒ yǒu yì zhī māo)"
+     ],
+     "answer": 2,
+     "explanation": "有 means \"to have\"."
+    },
+    {
+     "prompt": "In 桌子上有一本书, what comes first?",
+     "choices": [
+      "The place (桌子上)",
+      "The number (一)",
+      "The thing (书)"
+     ],
+     "answer": 0,
+     "explanation": "For \"there is\", name the place first, then 有, then the thing."
+    },
+    {
+     "prompt": "Which word means \"there are\" in 教室里有学生?",
+     "choices": [
+      "教室 (jiàoshì)",
+      "里 (lǐ)",
+      "有 (yǒu)"
+     ],
+     "answer": 2,
+     "explanation": "有 does the job of \"there are\"; 教室里 is the place."
+    }
+   ]
+  },
+  {
+   "id": "zai-location",
+   "order": 5,
+   "title": "在: to be located at",
+   "summary": "在 tells you where someone or something is.",
+   "rule": "在 (zài) means \"to be at / in / on\". Use it to say where a person or thing is: 我在家 \"I am at home\". Note that you do not use 是 here. 在 already includes the idea of \"to be (located)\".\n\nThe pattern is Subject + 在 + Place. Compare it with 有: 有 says what is in a place (place + 有 + thing), while 在 says where a thing is (thing + 在 + place). 桌子上有书 and 书在桌子上 describe the same scene from two angles.\n\nTo ask where, put 哪里 in the place spot: 你在哪里? Common mistake: 我是在家 as a plain statement. Say 我在家 instead.",
+   "pattern": "Subject + 在 + Place",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "家",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ zài jiā.",
+     "english": "I am at home."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "学校",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā zài xuéxiào.",
+     "english": "He is at school."
+    },
+    {
+     "parts": [
+      {
+       "text": "书",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "桌子上",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Shū zài zhuōzi shàng.",
+     "english": "The book is on the table."
+    },
+    {
+     "parts": [
+      {
+       "text": "妈妈",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "商店",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Māma zài shāngdiàn.",
+     "english": "Mom is at the store."
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "哪里",
+       "role": "question"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ zài nǎlǐ?",
+     "english": "Where are you?"
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"He is at school\"?",
+     "choices": [
+      "他在学校 (Tā zài xuéxiào)",
+      "他有学校 (Tā yǒu xuéxiào)",
+      "他是学校 (Tā shì xuéxiào)"
+     ],
+     "answer": 0,
+     "explanation": "Use 在 for location."
+    },
+    {
+     "prompt": "Which sentence says \"There is a book on the table\"?",
+     "choices": [
+      "桌子上有书 (Zhuōzi shàng yǒu shū)",
+      "桌子在书上 (Zhuōzi zài shū shàng)",
+      "书在桌子上 (Shū zài zhuōzi shàng)"
+     ],
+     "answer": 0,
+     "explanation": "\"There is\" uses place + 有 + thing. 书在桌子上 means \"The book is on the table\"."
+    },
+    {
+     "prompt": "Where does 哪里 (where) go in a question about location?",
+     "choices": [
+      "At the start of the sentence",
+      "After 吗",
+      "In the place spot: 你在哪里?"
+     ],
+     "answer": 2,
+     "explanation": "Question words stay where the answer would go."
+    }
+   ]
+  },
+  {
+   "id": "bu-vs-mei",
+   "order": 6,
+   "title": "Negation: 不 vs 没",
+   "summary": "不 negates habits, states and the future; 没 negates 有 and the past.",
+   "rule": "Chinese has two main ways to say \"not\". Both go directly before the verb.\n\n不 (bù) is for general facts, habits, likes and the future: 我不喝茶 \"I don't drink tea\". It also works with 是 and adjectives: 他不是老师, 今天不冷. Before a 4th-tone word, 不 is said bú, as in 不是 (bú shì).\n\n没 (méi) is for \"did not\" and for 有. You can never say 不有; say 没有 (méiyǒu): 我没有钱 \"I have no money\". It is also used for things that did not happen in the past: 他昨天没去学校 \"He did not go to school yesterday\".\n\nCommon mistakes: 我不有书 (should be 我没有书), and adding 了 to a 没 sentence (you drop it).",
+   "pattern": "Subject + 不 / 没 + Verb",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "不",
+       "role": "negation"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ bù hē chá.",
+     "english": "I don't drink tea."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "不",
+       "role": "negation"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "老师",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā bú shì lǎoshī.",
+     "english": "He is not a teacher."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "没",
+       "role": "negation"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "钱",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ méiyǒu qián.",
+     "english": "I have no money."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "昨天",
+       "role": "time"
+      },
+      {
+       "text": "没",
+       "role": "negation"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "学校",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā zuótiān méi qù xuéxiào.",
+     "english": "He did not go to school yesterday."
+    },
+    {
+     "parts": [
+      {
+       "text": "今天",
+       "role": "subject"
+      },
+      {
+       "text": "不",
+       "role": "negation"
+      },
+      {
+       "text": "冷",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Jīntiān bù lěng.",
+     "english": "Today is not cold."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I don't have a book\"?",
+     "choices": [
+      "我没有书 (Wǒ méiyǒu shū)",
+      "我有没书 (Wǒ yǒu méi shū)",
+      "我不有书 (Wǒ bù yǒu shū)"
+     ],
+     "answer": 0,
+     "explanation": "有 is always negated with 没."
+    },
+    {
+     "prompt": "Which fits \"I don't eat meat\" (a habit)?",
+     "choices": [
+      "我不吃肉 (Wǒ bù chī ròu)",
+      "我没吃肉 (Wǒ méi chī ròu)",
+      "Both mean the same"
+     ],
+     "answer": 0,
+     "explanation": "For habits and preferences use 不. 我没吃肉 would mean you did not eat meat that time."
+    },
+    {
+     "prompt": "Yesterday I did not go. Which is right?",
+     "choices": [
+      "我昨天没去 (Wǒ zuótiān méi qù)",
+      "我昨天不去 (Wǒ zuótiān bú qù)",
+      "我没昨天去 (Wǒ méi zuótiān qù)"
+     ],
+     "answer": 0,
+     "explanation": "A past event that did not happen uses 没 right before the verb."
+    }
+   ]
+  },
+  {
+   "id": "ma-questions",
+   "order": 7,
+   "title": "Yes/no questions with 吗",
+   "summary": "Add 吗 to the end of a statement to turn it into a yes/no question.",
+   "rule": "The easiest question in Chinese needs no change of word order. Take any statement and add 吗 (ma) at the end: 你是学生 \"You are a student\" becomes 你是学生吗? \"Are you a student?\".\n\nIn English you must flip words around (\"You are\" becomes \"Are you\") and add \"do\". In Chinese you never do this. 吗 is a spoken question mark, and the sentence stays in the same order.\n\nTo answer, repeat the verb: 是, 不是, 有, 没有, 喝, 不喝. There is no single word for \"yes\" or \"no\". Common mistake: using 吗 in a question that already has a question word like 什么. One question marker is enough.",
+   "pattern": "Statement + 吗?",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "学生",
+       "role": "object"
+      },
+      {
+       "text": "吗",
+       "role": "particle"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ shì xuésheng ma?",
+     "english": "Are you a student?"
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "吗",
+       "role": "particle"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ hē chá ma?",
+     "english": "Do you drink tea?"
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "哥哥",
+       "role": "object"
+      },
+      {
+       "text": "吗",
+       "role": "particle"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā yǒu gēge ma?",
+     "english": "Does he have an older brother?"
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "很",
+       "role": "adverb"
+      },
+      {
+       "text": "忙",
+       "role": "adjective"
+      },
+      {
+       "text": "吗",
+       "role": "particle"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ hěn máng ma?",
+     "english": "Are you busy?"
+    },
+    {
+     "parts": [
+      {
+       "text": "她",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "家",
+       "role": "place"
+      },
+      {
+       "text": "吗",
+       "role": "particle"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā zài jiā ma?",
+     "english": "Is she at home?"
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you ask \"Do you like tea?\"",
+     "choices": [
+      "吗你喜欢茶？(Ma nǐ xǐhuan chá?)",
+      "你吗喜欢茶？(Nǐ ma xǐhuan chá?)",
+      "你喜欢茶吗？(Nǐ xǐhuan chá ma?)"
+     ],
+     "answer": 2,
+     "explanation": "吗 goes at the very end."
+    },
+    {
+     "prompt": "A good \"yes\" answer to 你有书吗？ is",
+     "choices": [
+      "很 (Hěn)",
+      "有 (Yǒu)",
+      "吗 (Ma)"
+     ],
+     "answer": 1,
+     "explanation": "Repeat the verb to say yes. For no, say 没有."
+    },
+    {
+     "prompt": "Which question is wrong?",
+     "choices": [
+      "你喝什么吗？(Nǐ hē shénme ma?)",
+      "你是老师吗？",
+      "他在家吗？"
+     ],
+     "answer": 0,
+     "explanation": "Do not combine 吗 with a question word such as 什么. Say 你喝什么？"
+    }
+   ]
+  },
+  {
+   "id": "question-words",
+   "order": 8,
+   "title": "Question words stay in place",
+   "summary": "什么, 谁, 哪里 and friends go exactly where the answer would go.",
+   "rule": "In English a question word jumps to the front: \"What do you drink?\". In Chinese it stays put. Make a normal statement, then swap the missing piece for a question word: 你喝茶 becomes 你喝什么?\n\nThe key words are: 什么 (what), 谁 (who), 哪里 (where), 什么时候 (when), 为什么 (why) and 怎么 (how). 什么时候 goes in the time spot, 哪里 in the place spot, and 为什么 and 怎么 go before the verb.\n\nSo the trick is: write the answer sentence, then replace the answer with the question word. Do not add 吗 as well, and do not move the question word to the front.",
+   "pattern": "Statement with the answer replaced by 什么 / 谁 / 哪里 ...",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "什么",
+       "role": "question"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ hē shénme?",
+     "english": "What do you drink?"
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "谁",
+       "role": "question"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā shì shéi?",
+     "english": "Who is he?"
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "哪里",
+       "role": "question"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ zài nǎlǐ?",
+     "english": "Where are you?"
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "什么时候",
+       "role": "question"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "学校",
+       "role": "place"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ shénme shíhou qù xuéxiào?",
+     "english": "When do you go to school?"
+    },
+    {
+     "parts": [
+      {
+       "text": "这个字",
+       "role": "subject"
+      },
+      {
+       "text": "怎么",
+       "role": "question"
+      },
+      {
+       "text": "读",
+       "role": "verb"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhège zì zěnme dú?",
+     "english": "How do you read this character?"
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you ask \"What do you eat?\"",
+     "choices": [
+      "什么你吃？(Shénme nǐ chī?)",
+      "你吃什么？(Nǐ chī shénme?)",
+      "你什么吃？(Nǐ shénme chī?)"
+     ],
+     "answer": 1,
+     "explanation": "The answer would be 你吃米饭, so 什么 replaces 米饭 at the end."
+    },
+    {
+     "prompt": "Where does 为什么 (why) go?",
+     "choices": [
+      "Before the verb: 你为什么学汉语？",
+      "At the end",
+      "Before the subject only"
+     ],
+     "answer": 0,
+     "explanation": "为什么 sits before the verb, in the position of the reason."
+    },
+    {
+     "prompt": "Which is wrong?",
+     "choices": [
+      "你在哪里？(Nǐ zài nǎlǐ?)",
+      "哪里你在？(Nǎlǐ nǐ zài?)",
+      "他是谁？(Tā shì shéi?)"
+     ],
+     "answer": 1,
+     "explanation": "Question words do not move to the front in Chinese."
+    }
+   ]
+  },
+  {
+   "id": "measure-words",
+   "order": 9,
+   "title": "Measure words: number + measure + noun",
+   "summary": "Between a number and a noun, Chinese needs a measure word like 个, 本, 杯.",
+   "rule": "In English you say \"a cup of tea\" or \"three pieces of paper\". Chinese does this for everything: after a number (or 这 \"this\" and 那 \"that\") you add a measure word, then the noun. So \"three books\" is 三本书, \"three + [bound volume] + book\".\n\nThe most common measure word is 个 (ge), used for people and many general things. Others: 本 (běn) for books, 杯 (bēi) for cups of drink, 只 (zhī) for animals, 件 (jiàn) for clothes. When in doubt, 个 is often understood.\n\nTwo tips: for \"two\" before a measure word use 两 (liǎng), not 二, as in 两本书. And the noun never takes a plural ending, so 三本书 has no \"s\" anywhere.",
+   "pattern": "Number + Measure word + Noun",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "一",
+       "role": "other"
+      },
+      {
+       "text": "杯",
+       "role": "measure"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ hē yì bēi chá.",
+     "english": "I drink a cup of tea."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "两",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā yǒu liǎng běn shū.",
+     "english": "He has two books."
+    },
+    {
+     "parts": [
+      {
+       "text": "我家",
+       "role": "subject"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "三",
+       "role": "other"
+      },
+      {
+       "text": "只",
+       "role": "measure"
+      },
+      {
+       "text": "猫",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ jiā yǒu sān zhī māo.",
+     "english": "My family has three cats."
+    },
+    {
+     "parts": [
+      {
+       "text": "教室里",
+       "role": "place"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "五",
+       "role": "other"
+      },
+      {
+       "text": "个",
+       "role": "measure"
+      },
+      {
+       "text": "学生",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Jiàoshì lǐ yǒu wǔ ge xuésheng.",
+     "english": "There are five students in the classroom."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "三",
+       "role": "other"
+      },
+      {
+       "text": "个",
+       "role": "measure"
+      },
+      {
+       "text": "苹果",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ mǎi sān ge píngguǒ.",
+     "english": "I buy three apples."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"two books\"?",
+     "choices": [
+      "两本书 (liǎng běn shū)",
+      "两书本 (liǎng shū běn)",
+      "二书 (èr shū)"
+     ],
+     "answer": 0,
+     "explanation": "Number + measure + noun, using 两 for \"two\"."
+    },
+    {
+     "prompt": "Which measure word goes with 茶 (a drink in a cup)?",
+     "choices": [
+      "本 (běn)",
+      "只 (zhī)",
+      "杯 (bēi)"
+     ],
+     "answer": 2,
+     "explanation": "杯 means \"cup / glass\": 一杯茶."
+    },
+    {
+     "prompt": "Which sentence is missing something?",
+     "choices": [
+      "我有三个朋友",
+      "我有一只猫",
+      "我有三朋友 (Wǒ yǒu sān péngyou)"
+     ],
+     "answer": 2,
+     "explanation": "A number cannot sit directly before the noun. You need a measure word: 三个朋友."
+    }
+   ]
+  },
+  {
+   "id": "time-place-order",
+   "order": 10,
+   "title": "Time and place order",
+   "summary": "Put the time before the place, and both before the verb.",
+   "rule": "English puts time and place at the end: \"I study Chinese at home today\". Chinese puts them before the verb, and in a fixed order: who, when, where, then what.\n\nThe order is Subject + Time + Place + Verb (+ Object). So you say 我今天在家学习, literally \"I today at-home study\". The time word can also go at the very start of the sentence: 今天我在家学习. Both are fine, but time never goes after the verb the way it does in English.\n\nPlace is shown with 在 before the verb: 在学校, 在家. Common mistake: 我学习在家 (place after the verb). Keep the verb at the end of the group, and the sentence will sound right.",
+   "pattern": "Subject + Time + Place + Verb",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "今天",
+       "role": "time"
+      },
+      {
+       "text": "在家",
+       "role": "place"
+      },
+      {
+       "text": "学习",
+       "role": "verb"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ jīntiān zài jiā xuéxí.",
+     "english": "I study at home today."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "明天",
+       "role": "time"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "北京",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā míngtiān qù Běijīng.",
+     "english": "He is going to Beijing tomorrow."
+    },
+    {
+     "parts": [
+      {
+       "text": "我们",
+       "role": "subject"
+      },
+      {
+       "text": "晚上",
+       "role": "time"
+      },
+      {
+       "text": "在家",
+       "role": "place"
+      },
+      {
+       "text": "吃饭",
+       "role": "verb"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒmen wǎnshang zài jiā chīfàn.",
+     "english": "We eat at home in the evening."
+    },
+    {
+     "parts": [
+      {
+       "text": "妈妈",
+       "role": "subject"
+      },
+      {
+       "text": "早上",
+       "role": "time"
+      },
+      {
+       "text": "在商店",
+       "role": "place"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "菜",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Māma zǎoshang zài shāngdiàn mǎi cài.",
+     "english": "Mom buys groceries at the store in the morning."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "每天",
+       "role": "time"
+      },
+      {
+       "text": "在学校",
+       "role": "place"
+      },
+      {
+       "text": "学",
+       "role": "verb"
+      },
+      {
+       "text": "汉语",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ měitiān zài xuéxiào xué Hànyǔ.",
+     "english": "I study Chinese at school every day."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I study at home today\"?",
+     "choices": [
+      "我今天在家学习 (Wǒ jīntiān zài jiā xuéxí)",
+      "我在家今天学习",
+      "我学习在家今天"
+     ],
+     "answer": 0,
+     "explanation": "Subject, time, place, verb."
+    },
+    {
+     "prompt": "Which comes first, time or place?",
+     "choices": [
+      "Place",
+      "Time",
+      "It does not matter"
+     ],
+     "answer": 1,
+     "explanation": "Time comes before place: 今天在家."
+    },
+    {
+     "prompt": "Which is also correct?",
+     "choices": [
+      "我学习今天在家",
+      "在家我学习今天",
+      "今天我在家学习 (Jīntiān wǒ zài jiā xuéxí)"
+     ],
+     "answer": 2,
+     "explanation": "Time may move to the front of the sentence, but never after the verb."
+    }
+   ]
+  },
+  {
+   "id": "de-particle",
+   "order": 11,
+   "title": "的: possession and describing",
+   "summary": "的 links a describing word to the noun it describes, like \"'s\" or \"of\".",
+   "rule": "的 (de) is a small word that joins a describing part to a noun. It works like \"'s\" in English: 我的书 \"my book\", 老师的杯子 \"the teacher's cup\". The owner comes first, then 的, then the thing owned.\n\nIt also joins adjectives to nouns: 漂亮的衣服 \"pretty clothes\". Chinese always puts describing words before the noun, even long ones.\n\nTwo useful shortcuts: with very close family or places you can drop 的, as in 我妈妈 (my mom) and 我家 (my home). Also, you can drop the noun if it is obvious: 这本书是我的 \"This book is mine\". Common mistake: putting 的 after the noun or forgetting it, as in 朋友我.",
+   "pattern": "Owner / Description + 的 + Noun",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "这",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "我",
+       "role": "other"
+      },
+      {
+       "text": "的",
+       "role": "particle"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhè shì wǒ de shū.",
+     "english": "This is my book."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "我妈妈",
+       "role": "other"
+      },
+      {
+       "text": "的",
+       "role": "particle"
+      },
+      {
+       "text": "朋友",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā shì wǒ māma de péngyou.",
+     "english": "He is my mom's friend."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "喜欢",
+       "role": "verb"
+      },
+      {
+       "text": "漂亮",
+       "role": "adjective"
+      },
+      {
+       "text": "的",
+       "role": "particle"
+      },
+      {
+       "text": "衣服",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ xǐhuan piàoliang de yīfu.",
+     "english": "I like pretty clothes."
+    },
+    {
+     "parts": [
+      {
+       "text": "这",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "老师",
+       "role": "other"
+      },
+      {
+       "text": "的",
+       "role": "particle"
+      },
+      {
+       "text": "杯子",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhè shì lǎoshī de bēizi.",
+     "english": "This is the teacher's cup."
+    },
+    {
+     "parts": [
+      {
+       "text": "她",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "很好",
+       "role": "adjective"
+      },
+      {
+       "text": "的",
+       "role": "particle"
+      },
+      {
+       "text": "老师",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā shì hěn hǎo de lǎoshī.",
+     "english": "She is a very good teacher."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"my book\"?",
+     "choices": [
+      "我的书 (wǒ de shū)",
+      "书的我 (shū de wǒ)",
+      "我书的 (wǒ shū de)"
+     ],
+     "answer": 0,
+     "explanation": "Owner + 的 + thing."
+    },
+    {
+     "prompt": "Which gives \"the teacher's cup\"?",
+     "choices": [
+      "老师的杯子 (lǎoshī de bēizi)",
+      "老师杯子的",
+      "杯子的老师 (bēizi de lǎoshī)"
+     ],
+     "answer": 0,
+     "explanation": "The owner (老师) comes first."
+    },
+    {
+     "prompt": "In which phrase can 的 usually be dropped?",
+     "choices": [
+      "老师的杯子 (teacher's cup)",
+      "我妈妈 (my mom)",
+      "漂亮的衣服 (pretty clothes)"
+     ],
+     "answer": 1,
+     "explanation": "With close family words, 的 is often left out."
+    }
+   ]
+  },
+  {
+   "id": "he-and",
+   "order": 12,
+   "title": "和: joining nouns",
+   "summary": "和 means \"and\", but only between nouns or pronouns.",
+   "rule": "和 (hé) joins two or more nouns or pronouns: 茶和咖啡 \"tea and coffee\", 我和你 \"you and I\". It also joins two subjects: 我和朋友去商店 \"My friend and I go to the store\".\n\nThe big difference from English is that 和 cannot join verbs, adjectives or whole sentences. In English you can say \"I eat and drink\" or \"She is tall and pretty\", but you cannot use 和 like that in Chinese.\n\nTo link verbs or adjectives, repeat the subject or use 也 (also): 他吃饭，也喝茶 and 她很高，也很漂亮. For clauses use connectors such as 但是 (but). Common mistake: 他吃饭和喝茶.",
+   "pattern": "Noun + 和 + Noun",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "喜欢",
+       "role": "verb"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "和",
+       "role": "connector"
+      },
+      {
+       "text": "咖啡",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ xǐhuan chá hé kāfēi.",
+     "english": "I like tea and coffee."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "和",
+       "role": "connector"
+      },
+      {
+       "text": "朋友",
+       "role": "subject"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "商店",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ hé péngyou qù shāngdiàn.",
+     "english": "My friend and I go to the store."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "和",
+       "role": "connector"
+      },
+      {
+       "text": "她",
+       "role": "subject"
+      },
+      {
+       "text": "是",
+       "role": "verb"
+      },
+      {
+       "text": "同学",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā hé tā shì tóngxué.",
+     "english": "He and she are classmates."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "苹果",
+       "role": "object"
+      },
+      {
+       "text": "和",
+       "role": "connector"
+      },
+      {
+       "text": "水",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ mǎi píngguǒ hé shuǐ.",
+     "english": "I buy apples and water."
+    },
+    {
+     "parts": [
+      {
+       "text": "妈妈",
+       "role": "subject"
+      },
+      {
+       "text": "和",
+       "role": "connector"
+      },
+      {
+       "text": "爸爸",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "家",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Māma hé bàba zài jiā.",
+     "english": "Mom and dad are at home."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "Which sentence is correct?",
+     "choices": [
+      "我喝茶和吃饭",
+      "我喜欢喝和吃",
+      "我喜欢茶和咖啡 (Wǒ xǐhuan chá hé kāfēi)"
+     ],
+     "answer": 2,
+     "explanation": "和 joins nouns like 茶 and 咖啡."
+    },
+    {
+     "prompt": "Can you say 他吃饭和喝茶 for \"He eats and drinks tea\"?",
+     "choices": [
+      "Only in the past",
+      "No, 和 cannot join verbs",
+      "Yes"
+     ],
+     "answer": 1,
+     "explanation": "Use 他吃饭，也喝茶 instead."
+    },
+    {
+     "prompt": "How do you say \"She is tall and pretty\"?",
+     "choices": [
+      "她和很高很漂亮",
+      "她很高，也很漂亮 (Tā hěn gāo, yě hěn piàoliang)",
+      "她很高和漂亮"
+     ],
+     "answer": 1,
+     "explanation": "Adjectives are linked with 也, not 和."
+    }
+   ]
+  },
+  {
+   "id": "le-completed",
+   "order": 13,
+   "title": "了: completed actions and change",
+   "summary": "了 shows that an action is finished or that a situation has changed.",
+   "rule": "Chinese verbs do not have a past tense. Instead, 了 (le) marks that something has been completed. After a verb it means \"did\": 我昨天买了一本书 \"I bought a book yesterday\". At the end of a sentence it often means a new situation: 天气冷了 \"It has become cold\".\n\nThink of 了 as \"done\" or \"now\", not as \"past\". The time word (like 昨天) already tells you when. 了 tells you the action is completed or things have changed.\n\nTo negate a completed action, use 没 and drop 了: 我没买书 \"I did not buy the book\". Common mistake: 我没买了书. Also, 了 is not for habits: 我每天喝茶 uses no 了 at all.",
+   "pattern": "Subject + Verb + 了 (+ Object)  /  Sentence + 了",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "昨天",
+       "role": "time"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "一",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ zuótiān mǎi le yì běn shū.",
+     "english": "I bought a book yesterday."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "学校",
+       "role": "place"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā qù xuéxiào le.",
+     "english": "He has gone to school."
+    },
+    {
+     "parts": [
+      {
+       "text": "天气",
+       "role": "subject"
+      },
+      {
+       "text": "冷",
+       "role": "adjective"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tiānqì lěng le.",
+     "english": "The weather has turned cold."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "吃",
+       "role": "verb"
+      },
+      {
+       "text": "饭",
+       "role": "object"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ chī fàn le.",
+     "english": "I have eaten."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "没",
+       "role": "negation"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ méi mǎi shū.",
+     "english": "I did not buy the book."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I bought a book\"?",
+     "choices": [
+      "我买一本书了了",
+      "我买了一本书 (Wǒ mǎi le yì běn shū)",
+      "我了买一本书"
+     ],
+     "answer": 1,
+     "explanation": "了 goes right after the verb."
+    },
+    {
+     "prompt": "What does 天气冷了 mean?",
+     "choices": [
+      "The weather has become cold",
+      "The weather is always cold",
+      "The weather will be cold"
+     ],
+     "answer": 0,
+     "explanation": "了 at the end can show a change of state."
+    },
+    {
+     "prompt": "How do you say \"I did not buy it\"?",
+     "choices": [
+      "我没买了 (Wǒ méi mǎi le)",
+      "我没买 (Wǒ méi mǎi)",
+      "我不买了了"
+     ],
+     "answer": 1,
+     "explanation": "With 没, drop 了."
+    }
+   ]
+  },
+  {
+   "id": "guo-experience",
+   "order": 14,
+   "title": "过: experience",
+   "summary": "过 after a verb says that you have done something at least once in your life.",
+   "rule": "过 (guo) goes right after a verb to say \"have ever done\": 我去过中国 \"I have been to China\". It describes an experience at some point in the past, with no particular time.\n\nCompare it with 了. 了 says the action was completed (I went to China, and that is done). 过 says it is an experience you have had (I have been to China at some point). English \"have ever\" and \"have been\" are good matches.\n\nTo say you have never done it, use 没 + verb + 过: 我没看过这个电影 \"I have never seen this movie\". Ask with 吗, or with 过 and 没有 at the end: 你喝过中国茶吗? Common mistake: using 不 instead of 没 before 过.",
+   "pattern": "Subject + Verb + 过 (+ Object)",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "过",
+       "role": "particle"
+      },
+      {
+       "text": "中国",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ qù guo Zhōngguó.",
+     "english": "I have been to China."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "学",
+       "role": "verb"
+      },
+      {
+       "text": "过",
+       "role": "particle"
+      },
+      {
+       "text": "汉语",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā xué guo Hànyǔ.",
+     "english": "He has studied Chinese."
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "过",
+       "role": "particle"
+      },
+      {
+       "text": "中国",
+       "role": "other"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "吗",
+       "role": "particle"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ hē guo Zhōngguó chá ma?",
+     "english": "Have you ever drunk Chinese tea?"
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "没",
+       "role": "negation"
+      },
+      {
+       "text": "看",
+       "role": "verb"
+      },
+      {
+       "text": "过",
+       "role": "particle"
+      },
+      {
+       "text": "这个电影",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ méi kàn guo zhège diànyǐng.",
+     "english": "I have never seen this movie."
+    },
+    {
+     "parts": [
+      {
+       "text": "她",
+       "role": "subject"
+      },
+      {
+       "text": "来",
+       "role": "verb"
+      },
+      {
+       "text": "过",
+       "role": "particle"
+      },
+      {
+       "text": "我家",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā lái guo wǒ jiā.",
+     "english": "She has been to my home."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I have been to Beijing\"?",
+     "choices": [
+      "我去过北京 (Wǒ qù guo Běijīng)",
+      "我过去北京",
+      "我去了过北京"
+     ],
+     "answer": 0,
+     "explanation": "过 comes right after the verb."
+    },
+    {
+     "prompt": "How do you say \"I have never eaten it\"?",
+     "choices": [
+      "我不吃过 (Wǒ bù chī guo)",
+      "我没吃过 (Wǒ méi chī guo)",
+      "我吃没过"
+     ],
+     "answer": 1,
+     "explanation": "Use 没 with 过."
+    },
+    {
+     "prompt": "What is the difference in meaning between 过 and 了?",
+     "choices": [
+      "过 is about experience; 了 is about completion",
+      "They are the same",
+      "过 is about the future"
+     ],
+     "answer": 0,
+     "explanation": "过 is an experience at some time; 了 marks an action completed or a change."
+    }
+   ]
+  },
+  {
+   "id": "zai-progressive",
+   "order": 15,
+   "title": "在 / 正在: ongoing actions",
+   "summary": "Put 在 or 正在 before a verb to say you are doing it right now.",
+   "rule": "Before a verb, 在 (zài) shows that the action is in progress: 我在看书 \"I am reading\". It is like the English \"-ing\" ending. 正在 (zhèngzài) means the same but stresses \"right at this moment\": 他正在吃饭 \"He is in the middle of eating\".\n\nDo not mix this up with the 在 you saw earlier. Before a place, 在 means \"at\": 我在家. Before a verb, it means \"-ing\". You can even use both: 我在家看书 \"I am reading at home\".\n\nTo negate, use 没 before 在: 他没在看书. A question like 你在做什么? asks \"What are you doing?\". Common mistake: adding 了 to show an ongoing action; it is not needed.",
+   "pattern": "Subject + 在 / 正在 + Verb (+ Object)",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "adverb"
+      },
+      {
+       "text": "看",
+       "role": "verb"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ zài kàn shū.",
+     "english": "I am reading."
+    },
+    {
+     "parts": [
+      {
+       "text": "他",
+       "role": "subject"
+      },
+      {
+       "text": "正在",
+       "role": "adverb"
+      },
+      {
+       "text": "吃",
+       "role": "verb"
+      },
+      {
+       "text": "饭",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā zhèngzài chī fàn.",
+     "english": "He is eating right now."
+    },
+    {
+     "parts": [
+      {
+       "text": "妈妈",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "adverb"
+      },
+      {
+       "text": "做",
+       "role": "verb"
+      },
+      {
+       "text": "饭",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Māma zài zuò fàn.",
+     "english": "Mom is cooking."
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "adverb"
+      },
+      {
+       "text": "做",
+       "role": "verb"
+      },
+      {
+       "text": "什么",
+       "role": "question"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ zài zuò shénme?",
+     "english": "What are you doing?"
+    },
+    {
+     "parts": [
+      {
+       "text": "他们",
+       "role": "subject"
+      },
+      {
+       "text": "正在",
+       "role": "adverb"
+      },
+      {
+       "text": "看",
+       "role": "verb"
+      },
+      {
+       "text": "电视",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tāmen zhèngzài kàn diànshì.",
+     "english": "They are watching TV right now."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"I am eating\"?",
+     "choices": [
+      "我吃饭在",
+      "我是吃饭",
+      "我在吃饭 (Wǒ zài chī fàn)"
+     ],
+     "answer": 2,
+     "explanation": "在 before the verb shows it is in progress."
+    },
+    {
+     "prompt": "What does 正在 add?",
+     "choices": [
+      "It stresses \"right now\"",
+      "It makes it a question",
+      "It makes it past tense"
+     ],
+     "answer": 0,
+     "explanation": "正在 means \"just in the middle of\"."
+    },
+    {
+     "prompt": "In 我在家, what does 在 mean?",
+     "choices": [
+      "at",
+      "-ing",
+      "not"
+     ],
+     "answer": 0,
+     "explanation": "Before a place, 在 means \"at\"."
+    }
+   ]
+  },
+  {
+   "id": "bi-comparison",
+   "order": 16,
+   "title": "Comparisons with 比",
+   "summary": "Use 比 to say A is more than B: A + 比 + B + adjective.",
+   "rule": "To compare two things, put 比 (bǐ) between them, then the adjective: 我比他高 \"I am taller than him\". The order is A, 比, B, adjective, so A is the one that has more of the quality.\n\nThere is no \"-er\" ending or \"more\" in Chinese; the adjective stays the same, and 比 does the comparing. Importantly, do not add 很 before the adjective in a 比 sentence. 我比他很高 is wrong.\n\nTo say how much more, put the amount after the adjective: 他比我大三岁 \"He is three years older than me\". To say \"not as ... as\", use 没有: 我没有他高 \"I am not as tall as him\".",
+   "pattern": "A + 比 + B + Adjective",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "比",
+       "role": "connector"
+      },
+      {
+       "text": "他",
+       "role": "other"
+      },
+      {
+       "text": "高",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ bǐ tā gāo.",
+     "english": "I am taller than him."
+    },
+    {
+     "parts": [
+      {
+       "text": "今天",
+       "role": "subject"
+      },
+      {
+       "text": "比",
+       "role": "connector"
+      },
+      {
+       "text": "昨天",
+       "role": "other"
+      },
+      {
+       "text": "冷",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Jīntiān bǐ zuótiān lěng.",
+     "english": "Today is colder than yesterday."
+    },
+    {
+     "parts": [
+      {
+       "text": "这个",
+       "role": "subject"
+      },
+      {
+       "text": "比",
+       "role": "connector"
+      },
+      {
+       "text": "那个",
+       "role": "other"
+      },
+      {
+       "text": "贵",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Zhège bǐ nàge guì.",
+     "english": "This one is more expensive than that one."
+    },
+    {
+     "parts": [
+      {
+       "text": "她",
+       "role": "subject"
+      },
+      {
+       "text": "比",
+       "role": "connector"
+      },
+      {
+       "text": "我",
+       "role": "other"
+      },
+      {
+       "text": "忙",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Tā bǐ wǒ máng.",
+     "english": "She is busier than me."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "没有",
+       "role": "negation"
+      },
+      {
+       "text": "他",
+       "role": "other"
+      },
+      {
+       "text": "高",
+       "role": "adjective"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ méiyǒu tā gāo.",
+     "english": "I am not as tall as him."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "How do you say \"He is taller than me\"?",
+     "choices": [
+      "我比他高",
+      "他高比我",
+      "他比我高 (Tā bǐ wǒ gāo)"
+     ],
+     "answer": 2,
+     "explanation": "A + 比 + B + adjective; he is A."
+    },
+    {
+     "prompt": "Which is wrong?",
+     "choices": [
+      "我比他高",
+      "我比他很高 (Wǒ bǐ tā hěn gāo)",
+      "今天比昨天冷"
+     ],
+     "answer": 1,
+     "explanation": "Do not use 很 in a 比 sentence."
+    },
+    {
+     "prompt": "How do you say \"I am not as tall as him\"?",
+     "choices": [
+      "我没有他高 (Wǒ méiyǒu tā gāo)",
+      "我很不高他",
+      "我不比他高了"
+     ],
+     "answer": 0,
+     "explanation": "Use 没有 for \"not as ... as\"."
+    }
+   ]
+  },
+  {
+   "id": "conjunctions",
+   "order": 17,
+   "title": "Basic conjunctions",
+   "summary": "因为…所以, 但是, 如果…就, and 还是 versus 或者.",
+   "rule": "Chinese often uses pairs of connecting words. 因为…所以… means \"because… so…\": 因为下雨，所以我在家. Unlike English, you can (and usually do) say both words. The same goes for 如果…就… \"if… then…\": 如果明天不下雨，我就去学校.\n\n但是 (dànshì) means \"but\" and starts the second part: 我想去，但是我没有钱 \"I want to go, but I have no money\". It joins whole sentences, unlike 和.\n\nBoth 还是 (háishi) and 或者 (huòzhě) mean \"or\", but they differ. Use 还是 in questions when asking someone to choose: 你喝茶还是咖啡? Use 或者 in statements: 明天我去北京或者上海 \"Tomorrow I'll go to Beijing or Shanghai\". Common mistake: using 或者 in a question.",
+   "pattern": "因为 A，所以 B  /  如果 A，就 B  /  A，但是 B  /  A 还是 B?",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "因为",
+       "role": "connector"
+      },
+      {
+       "text": "下",
+       "role": "verb"
+      },
+      {
+       "text": "雨",
+       "role": "object"
+      },
+      {
+       "text": "，",
+       "role": "other"
+      },
+      {
+       "text": "所以",
+       "role": "connector"
+      },
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "在",
+       "role": "verb"
+      },
+      {
+       "text": "家",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Yīnwèi xià yǔ, suǒyǐ wǒ zài jiā.",
+     "english": "Because it is raining, I am at home."
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "想",
+       "role": "adverb"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "，",
+       "role": "other"
+      },
+      {
+       "text": "但是",
+       "role": "connector"
+      },
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "没",
+       "role": "negation"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "钱",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ xiǎng qù, dànshì wǒ méiyǒu qián.",
+     "english": "I want to go, but I have no money."
+    },
+    {
+     "parts": [
+      {
+       "text": "如果",
+       "role": "connector"
+      },
+      {
+       "text": "明天",
+       "role": "time"
+      },
+      {
+       "text": "不",
+       "role": "negation"
+      },
+      {
+       "text": "下",
+       "role": "verb"
+      },
+      {
+       "text": "雨",
+       "role": "object"
+      },
+      {
+       "text": "，",
+       "role": "other"
+      },
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "就",
+       "role": "adverb"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "学校",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Rúguǒ míngtiān bú xià yǔ, wǒ jiù qù xuéxiào.",
+     "english": "If it does not rain tomorrow, I will go to school."
+    },
+    {
+     "parts": [
+      {
+       "text": "你",
+       "role": "subject"
+      },
+      {
+       "text": "喝",
+       "role": "verb"
+      },
+      {
+       "text": "茶",
+       "role": "object"
+      },
+      {
+       "text": "还是",
+       "role": "connector"
+      },
+      {
+       "text": "咖啡",
+       "role": "object"
+      },
+      {
+       "text": "？",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Nǐ hē chá háishi kāfēi?",
+     "english": "Do you drink tea or coffee?"
+    },
+    {
+     "parts": [
+      {
+       "text": "明天",
+       "role": "time"
+      },
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "去",
+       "role": "verb"
+      },
+      {
+       "text": "北京",
+       "role": "place"
+      },
+      {
+       "text": "或者",
+       "role": "connector"
+      },
+      {
+       "text": "上海",
+       "role": "place"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Míngtiān wǒ qù Běijīng huòzhě Shànghǎi.",
+     "english": "Tomorrow I will go to Beijing or Shanghai."
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "Which means \"because… so…\"?",
+     "choices": [
+      "因为…所以… (yīnwèi… suǒyǐ…)",
+      "如果…但是…",
+      "还是…或者…"
+     ],
+     "answer": 0,
+     "explanation": "因为 gives the reason and 所以 the result."
+    },
+    {
+     "prompt": "Which fits a question: \"Tea or coffee?\"",
+     "choices": [
+      "你喝茶但是咖啡？",
+      "你喝茶还是咖啡？(Nǐ hē chá háishi kāfēi?)",
+      "你喝茶或者咖啡？"
+     ],
+     "answer": 1,
+     "explanation": "Use 还是 for \"or\" in questions."
+    },
+    {
+     "prompt": "Complete: 如果明天下雨，我___在家。",
+     "choices": [
+      "吗 (ma)",
+      "就 (jiù)",
+      "和 (hé)"
+     ],
+     "answer": 1,
+     "explanation": "如果…就… means \"if… then…\"."
+    }
+   ]
+  },
+  {
+   "id": "putting-together",
+   "order": 18,
+   "title": "Putting it all together",
+   "summary": "Build a long sentence one piece at a time and check the order.",
+   "rule": "Long Chinese sentences are just short ones with pieces added in a fixed order. Start with the core: Subject + Verb + Object. Then add pieces step by step: a number and measure word before the object, 了 after the verb, then time and place before the verb.\n\nThe usual order is: Subject + Time + Place + Verb (+ 了) + Number + Measure + Object. Remember that negation (不 or 没) and adverbs like 很 go right before the verb or adjective they affect, and question words stay in place.\n\nFinally, link whole sentences with connectors like 因为…所以…. Go through the examples below from top to bottom and watch how each version adds just one new piece to the one before it. When you build your own sentence, always start with the short core and add one piece at a time.",
+   "pattern": "Subject + Time + Place + Verb + 了 + Number + Measure + Object",
+   "examples": [
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ mǎi shū.",
+     "english": "I buy books. (core sentence)"
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "三",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ mǎi sān běn shū.",
+     "english": "I buy three books. (add number and measure word)"
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "三",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ mǎi le sān běn shū.",
+     "english": "I bought three books. (add 了)"
+    },
+    {
+     "parts": [
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "昨天",
+       "role": "time"
+      },
+      {
+       "text": "在商店",
+       "role": "place"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "三",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Wǒ zuótiān zài shāngdiàn mǎi le sān běn shū.",
+     "english": "I bought three books at the store yesterday. (add time and place)"
+    },
+    {
+     "parts": [
+      {
+       "text": "因为",
+       "role": "connector"
+      },
+      {
+       "text": "我",
+       "role": "subject"
+      },
+      {
+       "text": "昨天",
+       "role": "time"
+      },
+      {
+       "text": "在商店",
+       "role": "place"
+      },
+      {
+       "text": "买",
+       "role": "verb"
+      },
+      {
+       "text": "了",
+       "role": "particle"
+      },
+      {
+       "text": "三",
+       "role": "other"
+      },
+      {
+       "text": "本",
+       "role": "measure"
+      },
+      {
+       "text": "书",
+       "role": "object"
+      },
+      {
+       "text": "，",
+       "role": "other"
+      },
+      {
+       "text": "所以",
+       "role": "connector"
+      },
+      {
+       "text": "今天",
+       "role": "time"
+      },
+      {
+       "text": "没",
+       "role": "negation"
+      },
+      {
+       "text": "有",
+       "role": "verb"
+      },
+      {
+       "text": "钱",
+       "role": "object"
+      },
+      {
+       "text": "。",
+       "role": "other"
+      }
+     ],
+     "pinyin": "Yīnwèi wǒ zuótiān zài shāngdiàn mǎi le sān běn shū, suǒyǐ jīntiān méiyǒu qián.",
+     "english": "Because I bought three books at the store yesterday, I have no money today. (add connectors)"
+    }
+   ],
+   "quiz": [
+    {
+     "prompt": "Which order is correct?",
+     "choices": [
+      "我昨天在商店买书 (Wǒ zuótiān zài shāngdiàn mǎi shū)",
+      "我在商店昨天买书",
+      "我买书昨天在商店"
+     ],
+     "answer": 0,
+     "explanation": "Subject + time + place + verb + object."
+    },
+    {
+     "prompt": "Put the pieces in order: 了, 买, 三本书",
+     "choices": [
+      "买三本书了了",
+      "买了三本书 (mǎi le sān běn shū)",
+      "了买三本书"
+     ],
+     "answer": 1,
+     "explanation": "了 follows the verb, then number + measure + noun."
+    },
+    {
+     "prompt": "Where does 没 go in \"I have no money today\"?",
+     "choices": [
+      "Before 今天: 没今天我有钱",
+      "At the end of the sentence",
+      "Right before 有: 我今天没有钱"
+     ],
+     "answer": 2,
+     "explanation": "Negation goes right before the verb it negates."
+    }
+   ]
+  }
+ ]
+}

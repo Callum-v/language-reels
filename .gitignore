@@ -1,0 +1,22 @@
+# System and build output
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+__pycache__/
+*.pyc
+node_modules/
+
+# Built by tools/dictionary/build.sh
+/ChineseReels/ChineseReels/Resources/cedict.sqlite*
+
+# Private
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+/.claude/
