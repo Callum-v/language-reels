@@ -7,6 +7,8 @@ struct TranscriptOverlay: View {
     /// Called with true when the word sheet opens and false when it closes.
     var onSheetChange: ((Bool) -> Void)? = nil
     var showsToggles = true
+    /// Shown beside the toggles.
+    var note: String?
 
     @Environment(DeckStore.self) private var deck
     @AppStorage("showPinyin") private var showPinyin = true
@@ -22,7 +24,11 @@ struct TranscriptOverlay: View {
                     toggleButton("拼", label: "Pinyin", isOn: $showPinyin)
                     toggleButton("EN", label: "English", isOn: $showEnglish)
                     Spacer()
+                    if let note {
+                        Text(note).font(Theme.caption.bold()).foregroundStyle(Theme.gold).transition(.opacity)
+                    }
                 }
+                .animation(.easeInOut(duration: 0.4), value: note)
             }
 
             if let segment {

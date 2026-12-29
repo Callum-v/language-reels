@@ -1,18 +1,20 @@
 import SwiftUI
 import AVFoundation
+import StudyCore
 
-/// One slot in the endless feed. The same clip appears once per lap, so the slot id
-/// combines the clip id with the lap number to stay unique for ForEach / scrollPosition.
+/// One slot in the endless feed. The same clip comes round again, so the slot id
+/// combines the clip id with a running number to stay unique for ForEach / scrollPosition.
 struct FeedItem: Identifiable, Hashable {
     let clip: Clip
     let loop: Int
     var id: String { "\(clip.id)#\(loop)" }
 }
 
-/// TikTok-style vertical paging feed of clips. Endless: when the user nears the end, another
-/// reshuffled lap of the library is appended (real clips first, no back-to-back repeats).
+/// TikTok-style vertical paging feed of clips. Endless: after every swipe `FeedHistory`
+/// picks the reels to come from what the learner knows, watches and skips.
 struct FeedView: View {
     @Environment(ClipLibrary.self) private var library
+    @Environment(DeckStore.self) private var deck
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("didOnboard") private var didOnboard = false
     /// Last reel watched; Practice uses it for the Clip Quiz.
@@ -23,15 +25,18 @@ struct FeedView: View {
     @State private var activeID: String?
     @State private var items: [FeedItem] = []
     @State private var nextLoop = 1
-    /// Negative lap numbers for clips inserted by a jump, so their slot ids never collide.
+    /// Negative numbers for clips inserted by a jump, so their slot ids never collide.
     @State private var nextJumpLoop = -1
     @State private var isVisible = false
     @State private var pool = ReelPlayerPool()
+    @State private var history = FeedHistory()
+    /// "You knew 7 of 9 words", for the visible reel.
+    @State private var win: String?
     /// Clip ids shown so far; when few unseen clips remain the next manifest shard is fetched.
     @State private var seen: Set<String> = []
 
-    /// Append a new lap when the visible reel is within this many slots of the end.
-    private static let extendThreshold = 2
+    /// Reels picked ahead, enough to skip through quickly.
+    private static let planned = 5
     /// Player models are kept (without AVPlayers) this many slots either side of the visible one.
     private static let modelRadius = 8
     /// Fetch the next manifest shard when this many unseen clips (or fewer) remain.
@@ -60,7 +65,8 @@ struct FeedView: View {
                         ForEach(items) { item in
                             ReelView(clip: item.clip,
                                      isActive: canPlay && activeID == item.id,
-                                     model: pool.model(for: item.id))
+                                     model: pool.model(for: item.id),
+                                     win: win)
                                 .containerRelativeFrame([.horizontal, .vertical])
                                 .id(item.id)
                                 .scrollTransition(.animated(.snappy), axis: .vertical) { content, phase in
@@ -83,7 +89,9 @@ struct FeedView: View {
         .onAppear {
             isVisible = true
             Self.configureAudioSession()
-            if items.isEmpty { resetItems(keeping: nil) }
+            syncLearner()
+            if items.isEmpty { resetItems(keeping: nil) } else { replan() }
+            countKnown()
             handleJump()
             updatePool()
         }
@@ -91,23 +99,37 @@ struct FeedView: View {
             isVisible = false
             pool.pauseAll()
         }
+        .onChange(of: canPlay) { if !canPlay { record(activeID, swiped: false) } }
+        .onChange(of: didOnboard) {   // now their level is known
+            resetItems(keeping: nil)
+            countKnown()
+            updatePool()
+        }
+        .onChange(of: deck.cards) {
+            history.cards = deck.cards
+            replan()
+            updatePool()
+        }
         .onChange(of: activeID) { oldID, _ in
+            record(oldID, swiped: true)
             // The reel the user just scrolled past counts as watched for Practice's Clip Quiz.
             if let oldID, let prev = items.first(where: { $0.id == oldID }) { lastClipID = prev.clip.id }
-            extendIfNeeded()
+            countKnown()
+            replan()
             updatePool()
             requestMoreIfNeeded()
         }
         .onChange(of: library.clips) { old, new in
-            // Next shard arrived (old clips are a prefix): slot the new clips in without a reset.
+            // Next shard arrived (old clips are a prefix): pick from them too, without a reset.
             if !old.isEmpty, new.count > old.count, zip(old, new).allSatisfy({ $0.id == $1.id }) {
-                insertFresh(Array(new[old.count...]))
+                replan()
                 updatePool()
                 return
             }
-            // Manifest (re)loaded: rebuild the laps from the new clips, staying on the same clip if possible.
+            // Manifest (re)loaded: start again from the new clips, staying on the same clip if possible.
             let current = items.first(where: { $0.id == activeID })?.clip.id
             resetItems(keeping: current)
+            countKnown()
             updatePool()
         }
         .onChange(of: playClipID) { _, _ in handleJump() }
@@ -115,36 +137,46 @@ struct FeedView: View {
 
     // MARK: Endless feed
 
-    /// Lap 0 is the library's curated order (real clips first, by level).
     private func resetItems(keeping clipID: String?) {
-        let clips = library.clips
-        items = clips.map { FeedItem(clip: $0, loop: 0) }
-        nextLoop = 1
-        if let clipID, let match = items.first(where: { $0.clip.id == clipID }) {
-            activeID = match.id
-        } else {
-            activeID = items.first?.id
-        }
-        extendIfNeeded()
+        items = clipID.flatMap(library.clip).map { [slot($0)] } ?? []
+        activeID = items.first?.id
+        replan()
+        if activeID == nil { activeID = items.first?.id }
     }
 
-    /// Append another reshuffled lap whenever the visible reel is near the end.
-    private func extendIfNeeded() {
-        guard !library.clips.isEmpty else { return }
-        let index = items.firstIndex(where: { $0.id == activeID }) ?? 0
-        while items.count - 1 - index <= Self.extendThreshold {
-            let lap = library.reshuffled(avoidingFirst: items.last?.clip.id)
-            guard !lap.isEmpty else { return }
-            let loop = nextLoop
-            nextLoop += 1
-            items.append(contentsOf: lap.map { FeedItem(clip: $0, loop: loop) })
-        }
+    private func slot(_ clip: Clip) -> FeedItem {
+        defer { nextLoop += 1 }
+        return FeedItem(clip: clip, loop: nextLoop)
     }
 
-    /// New clips from a fetched shard go in right after the next reel (which is already preloaded).
-    private func insertFresh(_ fresh: [Clip]) {
-        let i = items.firstIndex(where: { $0.id == activeID }) ?? -1
-        items.insert(contentsOf: fresh.map { FeedItem(clip: $0, loop: 0) }, at: min(i + 2, items.count))
+    /// Picks the reels after the next one again, for what the learner knows and likes now.
+    /// The next one stays: it is already loaded, and its swipe may have begun.
+    private func replan() {
+        let index = items.firstIndex { $0.id == activeID } ?? 0
+        items.removeSubrange(min(index + 2, items.count)...)
+        items += history.next(Self.planned, from: library.clips, after: items[index...].map(\.clip),
+                              before: items[..<index].suffix(3).map(\.clip)).map(slot)
+    }
+
+    /// Notes how long a reel was watched: skipped, left halfway, finished or watched again.
+    private func record(_ id: String?, swiped: Bool) {
+        guard let id, let item = items.first(where: { $0.id == id }) else { return }
+        let view = pool.model(for: id).takeView()
+        history.record(item.clip, seconds: view.seconds, length: view.length, swiped: swiped)
+    }
+
+    /// Takes over the words ticked off in Study and the deck.
+    private func syncLearner() {
+        let learned = UserDefaultsProgressStorage().load().learnedRanks
+        history.studied = Set(StudyIntegration.library.words.filter { learned.contains($0.rank) }.map(\.hanzi))
+        history.cards = deck.cards
+    }
+
+    /// The small win once a reel has played: how much of it they already knew.
+    private func countKnown() {
+        guard let clip = items.first(where: { $0.id == activeID })?.clip else { return }
+        let (known, all) = history.known(in: clip, of: library.clips)
+        win = all == 0 ? nil : known == 0 ? "\(all) new words" : known == all ? "You knew all \(all) words" : "You knew \(known) of \(all) words"
     }
 
     /// Mark the visible clip seen; fetch the next shard when the unseen pool runs low.

@@ -112,7 +112,7 @@ final class ClipLibrary {
 
     /// Fetches the next manifest shard and appends its new clips (shuffled) to the end of `clips`.
     /// No-op when there is no next shard, a fetch is running, or the network is down: the feed
-    /// then keeps reshuffling what it already has (bundled clips at minimum).
+    /// then goes on with what it already has (bundled clips at minimum).
     func loadMore() async {
         guard let url = nextShardURL, !isLoadingMore else { return }
         isLoadingMore = true
@@ -140,23 +140,6 @@ final class ClipLibrary {
     /// Generated TTS placeholders (`sample-` / `tts-` ids); everything else is a real-people clip.
     nonisolated static func isGenerated(_ clip: Clip) -> Bool {
         clip.id.hasPrefix("sample-") || clip.id.hasPrefix("tts-")
-    }
-
-    /// A fresh shuffle of every clip for the next lap of the endless feed: real clips
-    /// (shuffled) first, generated ones (shuffled) after. If the lap would open with
-    /// `previousID` (the clip the last lap ended on), that clip is swapped further in
-    /// so the same reel never plays twice in a row across the boundary.
-    func reshuffled(avoidingFirst previousID: String?) -> [Clip] {
-        var real = clips.filter { !Self.isGenerated($0) }.shuffled()
-        var generated = clips.filter { Self.isGenerated($0) }.shuffled()
-        if real.isEmpty { swap(&real, &generated) }
-        var lap = real + generated
-        if lap.count > 1, lap.first?.id == previousID {
-            // Prefer a swap inside the real group so real clips still lead the lap.
-            let j = real.count > 1 ? Int.random(in: 1..<real.count) : 1
-            lap.swapAt(0, j)
-        }
-        return lap
     }
 
     // MARK: - Helpers

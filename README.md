@@ -14,6 +14,7 @@ An iPhone app prototype in Swift and SwiftUI, made for complete beginners. I des
 ## What it does
 
 - **Reels:** a vertical video feed. Every word of the transcript is a button with characters, pinyin (pronunciation) and English.
+- **A feed that adapts:** after every swipe the app picks the coming reels again, from the words you know, your flashcards, and what you skip, finish or rewatch. When a reel has played, it says how many of its words you already knew.
 - **Cards:** flashcards scheduled with FSRS, a published spaced-repetition formula.
 - **Study:** 1,000 common words and 18 grammar lessons.
 - **Practice:** tone, listening and pinyin drills.
@@ -44,6 +45,16 @@ Cheap checks run first, so slow work is rarely spent on a video that will be rej
 | Hide on-screen text | Finds titles and subtitles, then frames the part of the picture without them | [`TextFinder.swift`](ChineseReels/ChineseReels/Features/ReelAnalysis/TextFinder.swift), [`TextCover.swift`](ChineseReels/ChineseReels/Features/ReelAnalysis/TextCover.swift) |
 | Split into words | Dynamic programming: fewest words, then the most common ones | [`ChineseDictionary.swift`](ChineseReels/ChineseReels/Dictionary/ChineseDictionary.swift) |
 
+## How the feed picks the next reel
+
+[`ReelPicker.swift`](ChineseReels/ChineseReels/Features/Feed/ReelPicker.swift) scores every clip for this learner, all on the phone:
+
+1. **Level first.** It makes a shortlist of clips that are mostly familiar, add two to four new words, or bring back a flashcard that is due.
+2. **Then taste.** Within the shortlist it orders by what the learner finishes, rewatches or skips. Recent reels count most.
+3. **Then variety.** Similar reels are spread out, and every sixth is something different.
+
+[`FeedHistory.swift`](ChineseReels/ChineseReels/Features/Feed/FeedHistory.swift) keeps what was watched and connects the picker to the clips. `tools/reel-order-check/run.sh` checks the rules and plays the clips through for made-up learners. The weights were set by hand and haven't been tuned on real users.
+
 ## Decisions and results
 
 - **Word splitting.** Chinese has no spaces. Taking the longest match first turned 有机会 ("have the chance") into 有机 ("organic") + 会. Comparing whole splits instead cut the lines with a bad cut from 23 to 8, out of 434 lines from 41 clips. The reference splits were made by software and haven't been checked by a Chinese speaker.
@@ -53,8 +64,8 @@ Cheap checks run first, so slow work is rarely spent on a video that will be rej
 ## Status and limits
 
 - It's a prototype. It has run in the iPhone simulator, not yet on a real iPhone.
-- This repository leaves out an experimental video source and the clips of real people. The feed here plays 35 generated clips with synthetic voices, so the video checks above are included but not connected to a source.
-- The five packages have unit tests. The main app doesn't yet.
+- This repository leaves out an experimental video source and the clips of real people. The feed here plays 35 generated clips with synthetic voices, so the video checks above are included but not connected to a source. With so few clips, all much alike, the picker has little to choose from.
+- The five packages have unit tests. The main app doesn't yet. The feed's choices are checked by a script, not yet by a full session of swiping in the app.
 - Word meanings and example sentences haven't been reviewed by a native speaker.
 
 ## Run it

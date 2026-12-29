@@ -10,6 +10,8 @@ struct ReelView: View {
     let clip: Clip
     let isActive: Bool
     let model: ReelPlayerModel
+    /// Shown once most of the reel has played.
+    var win: String?
 
     @Environment(ProgressStore.self) private var progress
     @Environment(IncentivesStore.self) private var incentives
@@ -60,13 +62,13 @@ struct ReelView: View {
                     Spacer()
                     sideButtons
                 }
-                TranscriptOverlay(clip: clip, currentTime: model.currentTime) { open in
+                TranscriptOverlay(clip: clip, currentTime: model.currentTime, onSheetChange: { open in
                     if open {
                         model.suspendForSheet()
                     } else if isActive {
                         model.resumeAfterSheet()
                     }
-                }
+                }, note: isActive && model.heardOut ? win : nil)
             }
             .padding(.horizontal, Theme.s4)
             .padding(.top, 58)
@@ -460,6 +462,15 @@ final class ReelPlayerModel {
         resumeAfterSheetPending = false
         watchedThisActivation = 0
         lastLoopCount = looper?.loopCount ?? 0
+    }
+
+    /// Nearly all of it has played.
+    var heardOut: Bool { currentTime >= 0 && duration > 0 && watchedThisActivation >= duration * 0.85 }
+
+    /// How long it was on screen this time, and its length. Counting starts again.
+    func takeView() -> (seconds: Double, length: Double) {
+        defer { watchedThisActivation = 0 }
+        return (watchedThisActivation, duration)
     }
 
     func takeWatchedSeconds() -> Double {
