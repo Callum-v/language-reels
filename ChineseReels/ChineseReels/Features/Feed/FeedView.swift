@@ -1,6 +1,7 @@
 import SwiftUI
 import AVFoundation
 import StudyCore
+import IncentivesUI
 
 /// One slot in the endless feed. The same clip comes round again, so the slot id
 /// combines the clip id with a running number to stay unique for ForEach / scrollPosition.
@@ -15,6 +16,7 @@ struct FeedItem: Identifiable, Hashable {
 struct FeedView: View {
     @Environment(ClipLibrary.self) private var library
     @Environment(DeckStore.self) private var deck
+    @Environment(IncentivesStore.self) private var incentives
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("didOnboard") private var didOnboard = false
     /// Last reel watched; Practice uses it for the Clip Quiz.
@@ -31,7 +33,7 @@ struct FeedView: View {
     @State private var pool = ReelPlayerPool()
     @State private var history = FeedHistory()
     /// "You knew 7 of 9 words", for the visible reel.
-    @State private var win: String?
+    @State private var knew: String?
     /// Clip ids shown so far; when few unseen clips remain the next manifest shard is fetched.
     @State private var seen: Set<String> = []
 
@@ -66,7 +68,7 @@ struct FeedView: View {
                             ReelView(clip: item.clip,
                                      isActive: canPlay && activeID == item.id,
                                      model: pool.model(for: item.id),
-                                     win: win)
+                                     win: activeID == item.id ? win : nil)
                                 .containerRelativeFrame([.horizontal, .vertical])
                                 .id(item.id)
                                 .scrollTransition(.animated(.snappy), axis: .vertical) { content, phase in
@@ -100,6 +102,7 @@ struct FeedView: View {
             pool.pauseAll()
         }
         .onChange(of: canPlay) { if !canPlay { record(activeID, swiped: false) } }
+        .onChange(of: scenePhase) { _, phase in if phase == .background { incentives.upNext = upNext?.title } }
         .onChange(of: didOnboard) {   // now their level is known
             resetItems(keeping: nil)
             countKnown()
@@ -172,11 +175,24 @@ struct FeedView: View {
         history.cards = deck.cards
     }
 
-    /// The small win once a reel has played: how much of it they already knew.
+    /// The reel after the visible one.
+    private var upNext: Clip? {
+        guard let index = items.firstIndex(where: { $0.id == activeID }), index + 1 < items.count else { return nil }
+        return items[index + 1].clip
+    }
+
+    /// The small win once a reel has played, and a reason to swipe: how many of its words the next one says again.
+    private var win: String? {
+        guard let knew, let clip = items.first(where: { $0.id == activeID })?.clip, let upNext else { return knew }
+        let again = ReelPicker.Reel(clip).words.intersection(ReelPicker.Reel(upNext).words).count
+        return again == 0 ? knew : knew + " · \(again) again next"
+    }
+
+    /// How much of the visible reel they knew before it.
     private func countKnown() {
         guard let clip = items.first(where: { $0.id == activeID })?.clip else { return }
         let (known, all) = history.known(in: clip, of: library.clips)
-        win = all == 0 ? nil : known == 0 ? "\(all) new words" : known == all ? "You knew all \(all) words" : "You knew \(known) of \(all) words"
+        knew = all == 0 ? nil : known == 0 ? "\(all) new words" : known == all ? "You knew all \(all) words" : "You knew \(known) of \(all) words"
     }
 
     /// Mark the visible clip seen; fetch the next shard when the unseen pool runs low.

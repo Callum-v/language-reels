@@ -44,7 +44,7 @@ final class FeedHistory {
     private var skips = 0
 
     /// `file`: where it is kept, in the app's documents. Nil keeps it in memory only.
-    init(file: String? = "reels-watched.json") { self.file = file }
+    init(file: String? = ViewingStats.file) { self.file = file }
 
     /// `swiped`: they went on to another reel, so a short look means it didn't appeal.
     func record(_ clip: Clip, seconds: Double, length: Double, swiped: Bool) {
@@ -59,7 +59,7 @@ final class FeedHistory {
     }
 
     /// The next `count` reels. `waiting`: the one on screen and any after it that are already fixed. `before`: those just before them.
-    /// Every clip comes round once before any comes round again, except a loved one that has flashcards to review.
+    /// Every clip comes round once before any comes round again, except one they liked that has rested (`ReelPicker.next`).
     func next(_ count: Int, from clips: [Clip], after waiting: [Clip] = [], before: [Clip] = []) -> [Clip] {
         guard !clips.isEmpty else { return [] }
         let reels = reels(clips)
@@ -80,15 +80,15 @@ final class FeedHistory {
             shown[id, default: 0] += 1
             learner.heard(reels[id]!.words)
         }
-        let past = past(reels).filter { old in !last.contains { $0.id == old.reel.code } }
-        if let loved = ReelPicker.rerun(from: past, for: learner) { add(loved) }
+        let past = past(reels)
         while out.count < count {
             let recent = Set(last.suffix(min(5, clips.count - 1)).map(\.id))
             let open = reels.keys.filter { !recent.contains($0) }.sorted()
             let least = open.map { shown[$0] ?? 0 }.min() ?? 0
             let pool = open.filter { shown[$0] ?? 0 == least }.compactMap { reels[$0] }
             let hook = out.isEmpty && (waiting.isEmpty || skips >= 2)
-            guard let id = ReelPicker.plan(1, from: pool, for: learner, after: last.suffix(4).map { ReelPicker.Reel($0) }, hook: hook).first else { break }
+            guard let id = ReelPicker.next(from: pool, past: past, for: learner, after: (waiting + out).suffix(4).map { ReelPicker.Reel($0) },
+                                           except: Set(last.map(\.id)), hook: hook) else { break }
             add(id)
         }
         return out

@@ -29,29 +29,42 @@ let pair = [reel("cartoon", "abxy", traits: ["cartoon"]), reel("teacher", "abxy"
 func fan(_ views: [ReelPicker.View]) -> ReelPicker.Learner { .init(heard: [Set(["a", "b", "c", "d"])], views: views) }
 check(ReelPicker.plan(1, from: pair, for: fan([view("teacher", 1), view("cartoon", 40)])) == ["cartoon"], "more of what they watch, less of what they skip")
 check(ReelPicker.plan(1, from: pair, for: fan([view("cartoon", 1), view("teacher", 40)])) == ["teacher"], "and the other way round")
-check(ReelPicker.plan(1, from: pair, for: fan(Array(repeating: view("cartoon", 40), count: 5))) == ["teacher"], "now and then a surprise")
+check(ReelPicker.plan(1, from: pair, for: fan([view("cartoon", 20)])) == ["teacher"], "a kind not met yet gets a try")
+let mixed = fan([.init(traits: ["cartoon", "panda"], seconds: 40, length: 20), .init(traits: ["cartoon", "phone"], seconds: 1, length: 20), .init(traits: ["cartoon", "panda"], seconds: 40, length: 20)]).taste
+check(mixed.interest(in: reel("p", "", traits: ["panda"])) > 0.2 && mixed.interest(in: reel("c", "", traits: ["phone"])) < -0.2, "the panda gets the credit and the phone the blame")
+check(abs(mixed.interest(in: reel("c", "", traits: ["cartoon"]))) < 0.2, "what both had gets neither")
 let lovedFlood = reel("flood", "mnopqrstuvwxyz", traits: ["cartoon"])
 check(ReelPicker.plan(1, from: (0..<12).map { reel("fits\($0)", "abxy") } + [lovedFlood], for: fan([view("cartoon", 40)])) != ["flood"], "far too hard stays out, however much they like that kind")
 check(ReelPicker.traits(user: "u", seconds: 5, about: "A little girl (at last) eats (cartoon, food)") == ["@u", "#short", "cartoon", "food"], "topics come from the brackets")
 check(ReelPicker.telling([["cartoon", "food"], ["cartoon"]]) == ["cartoon": 0, "food": 0.5], "what every reel has says nothing")
 check(ReelPicker.plan(1, from: [reel("dull", "abxy", fun: 1), reel("fun", "wxyz", fun: 3)], for: some, hook: true) == ["fun"], "after skips, fun wins")
+check(ReelPicker.plan(1, from: [reel("start", "abxy", fun: 1, opening: 1), reel("fun", "abwz", fun: 3)], for: some, hook: true) == ["fun"], "and may break into the opening")
 // Loved reels coming back.
 let now = Date(timeIntervalSince1970: 1_800_000_000)
 func past(_ code: String, _ words: String, days: Double = 4, seconds: Double = 40, finished: Bool = true) -> ReelPicker.Past {
     .init(reel: reel(code, words), view: view("x", seconds), date: now - days * 86_400, finished: finished)
 }
-func reviewing(_ words: String, place: Int = ReelPicker.rerun - 1) -> ReelPicker.Learner {
-    var learner = ReelPicker.Learner(cards: words.map { .init(word: String($0), strength: 0.8, practising: true) })
-    learner.place = place
-    return learner
-}
-let loved = [past("one", "ax"), past("two", "abx")]
-check(ReelPicker.rerun(from: loved, for: reviewing("ab"), now: now) == "two", "the loved reel with the most due words comes back")
-check(ReelPicker.rerun(from: [past("late", "a"), past("early", "a", days: 9)], for: reviewing("a"), now: now) == "early", "the longest ago first")
-check(ReelPicker.rerun(from: loved, for: reviewing("ab", place: 3), now: now) == nil, "only every so many reels")
-check(ReelPicker.rerun(from: loved, for: reviewing("z"), now: now) == nil, "not without words due")
-check(ReelPicker.rerun(from: [past("today", "a", days: 0.5), past("once", "a", seconds: 20), past("skipped since", "a", finished: false)], for: reviewing("a"), now: now) == nil, "not too soon, not just watched once, not after a skip")
+func comeback(_ fresh: [Reel], _ past: [ReelPicker.Past], after last: [Reel] = [], for learner: ReelPicker.Learner = some) -> String? { ReelPicker.next(from: fresh, past: past, for: learner, after: last, now: now) }
+let hard = reel("hard", "mnopqrstuvwxyz", fun: 1), good = reel("good", "abxy", fun: 3)
+check(comeback([hard], [past("loved", "abcd")]) == "loved", "a loved reel beats a new one that is far too hard")
+check(comeback([good], [past("loved", "abcd", days: 2.1)]) == "good", "a good new one beats a loved one from two days ago")
+check(comeback([hard], [past("loved", "abcd")], after: [reel("loved0", "a"), reel("n", "b")]) == "loved" && comeback([hard], [past("loved", "abcd"), past("other", "abcd")], after: [reel("other", "a"), reel("n", "b")]) == "hard", "never two close together")
+check(comeback([hard], [past("today", "abcd", days: 0.5)]) == "hard", "not too soon")
+check(comeback([hard], [past("halfway", "abcd", seconds: 5), past("skipped since", "abcd", finished: false)]) == "hard", "only what they liked")
+check(comeback([], [past("today", "abcd", days: 0.5)]) == "today" && comeback([], []) == nil, "with nothing new left, one from today")
+check(comeback([], [past("today", "abcd", days: 0.5)], after: [reel("today", "abcd")]) == nil, "never one that is already waiting")
+check(comeback([reel("first", "mnopqrstuvwxyz", opening: 1)], [past("loved", "abcd")]) == "first", "the opening isn't interrupted")
+let due = ReelPicker.Learner(heard: [Set("abcd".map(String.init))], cards: [.init(word: "a", strength: 0.8, practising: true)])
+check(comeback([hard], [past("plain", "bcd"), past("card", "acd")], for: due) == "card", "the one with a flashcard to review comes back first")
 check(ReelPicker.known(["a", "b", "c", "d"], by: .init(heard: [["a", "b"], ["b"]], cards: [.init(word: "c", strength: 0.8, practising: false)])) == 2, "known: heard twice or reviewed")
+// What the settings screen says about their viewing.
+var utc = Calendar(identifier: .gregorian)
+utc.timeZone = .gmt
+let noon = utc.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 12))!
+func watch(_ hours: Double, _ seconds: Double) -> ViewingStats.Watch { .init(seconds: seconds, length: 20, date: noon + hours * 3600) }
+let stats = ViewingStats([watch(0, 30), watch(0.1, 1), watch(5, 29), watch(24, 60), watch(72, 60)], now: noon + 73 * 3600, calendar: utc)
+check(stats.visits == 4 && stats.reels == 5 && stats.minutes == 3 && stats.skipped == 1, "visits, reels, minutes and skips: \(stats)")
+check(stats.days == 2 && stats.cameBack == 1, "back the next day on one of two days, and today is still open: \(stats)")
 print("rules passed")
 
 let verbose = CommandLine.arguments.contains("-v")

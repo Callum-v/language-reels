@@ -31,7 +31,7 @@ public enum ReminderScheduler {
         center.removePendingNotificationRequests(withIdentifiers: ids)
     }
 
-    public static func reschedule(settings: ReminderSettings, engine: IncentivesEngine, now: Date = Date()) async {
+    public static func reschedule(settings: ReminderSettings, engine: IncentivesEngine, upNext: String? = nil, now: Date = Date()) async {
         await cancelAll()
         guard settings.enabled else { return }
         let center = UNUserNotificationCenter.current()
@@ -42,6 +42,7 @@ public enum ReminderScheduler {
         let streak = engine.state.streak.current
         let activeToday = engine.isStreakActiveToday(now: now)
 
+        var upNext = upNext
         for offset in 0..<daysAhead {
             guard let dayDate = cal.date(byAdding: .day, value: offset, to: now) else { continue }
             var comps = cal.dateComponents([.year, .month, .day], from: dayDate)
@@ -61,6 +62,7 @@ public enum ReminderScheduler {
                 content.title = "Time for some Chinese"
                 content.body = phrases[(offset + streak) % phrases.count]
             }
+            if let line = upNext { content.body = "Up next: \(line)"; upNext = nil }   // once: the same line every day would wear out
             content.sound = .default
             let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
             try? await center.add(UNNotificationRequest(identifier: "\(idPrefix)daily.\(offset)", content: content, trigger: trigger))

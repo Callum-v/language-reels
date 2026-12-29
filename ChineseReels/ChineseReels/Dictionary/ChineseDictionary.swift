@@ -47,6 +47,8 @@ final class ChineseDictionary: @unchecked Sendable {
     private var db: OpaquePointer?
     private let lock = NSLock()
     private var cache: [String: [DictEntry]] = [:]
+    /// By their SQL. Preparing one takes as long as the lookup itself.
+    private var statements: [String: OpaquePointer] = [:]
     /// Longest simplified/traditional headword, for segmentation.
     private(set) var maxWordLength = 8
 
@@ -63,7 +65,10 @@ final class ChineseDictionary: @unchecked Sendable {
         if let v = meta("max_word_length").flatMap(Int.init) { maxWordLength = v }
     }
 
-    deinit { if db != nil { sqlite3_close(db) } }
+    deinit {
+        statements.values.forEach { sqlite3_finalize($0) }
+        if db != nil { sqlite3_close(db) }
+    }
 
     // MARK: Lookup
 
@@ -227,9 +232,12 @@ final class ChineseDictionary: @unchecked Sendable {
 
     /// Caller holds `lock`.
     private func query(_ sql: String, _ args: [String]) -> [DictEntry] {
-        var stmt: OpaquePointer?
-        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
-        defer { sqlite3_finalize(stmt) }
+        var stmt = statements[sql]
+        if stmt == nil {
+            guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else { return [] }
+            statements[sql] = stmt
+        }
+        defer { sqlite3_reset(stmt) }
         for (i, a) in args.enumerated() { sqlite3_bind_text(stmt, Int32(i + 1), a, -1, Self.transient) }
         var rows: [DictEntry] = []
         while sqlite3_step(stmt) == SQLITE_ROW {

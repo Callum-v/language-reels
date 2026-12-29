@@ -6,4 +6,4 @@ cd "${0:A:h}/../.."
 app=ChineseReels/ChineseReels
 out=$(mktemp -d)/reel-order-check
 swiftc -O -o "$out" tools/reel-order-check/main.swift $app/Models/{Clip,Card}.swift $app/Stores/{FSRS,Persistence}.swift \
-  $app/Features/Feed/{ReelPicker,FeedHistory}.swift $app/Features/ReelAnalysis/{ReelCriteria,CaptionExtractor,SpeechPace}.swift && "$out" $app/Resources/manifest.json "$@"
+  $app/Features/Feed/{ReelPicker,FeedHistory,ViewingStats}.swift $app/Features/ReelAnalysis/{ReelCriteria,CaptionExtractor,SpeechPace}.swift && "$out" $app/Resources/manifest.json "$@"

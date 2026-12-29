@@ -50,25 +50,31 @@ enum ReelPicker {
         reels.joined().reduce(into: [String: Double]()) { $0[$1, default: 0] += 1 }.mapValues { 1 - $0 / Double(reels.count) }
     }
 
-    /// What they enjoy, from their views, oldest first. Recent ones count most: half as much after 14 reels.
+    /// What they enjoy, from their views, oldest first. Recent ones count most: half as much after 34 reels.
+    /// Each trait gets its own share of the credit, so a loved panda doesn't make every cartoon loved.
     struct Taste {
-        private var liking: [String: Double] = [:], met: [String: Double] = [:]
+        private var worth: [String: Double] = [:], met: [String: Double] = [:]
 
         init(_ views: [View] = [], telling: [String: Double] = [:]) {
-            for (age, view) in views.reversed().enumerated() {
-                for trait in view.traits {
-                    let weight = pow(0.95, Double(age)) * (telling[trait] ?? 1)
-                    liking[trait, default: 0] += weight * view.liking
-                    met[trait, default: 0] += weight
+            guard !views.isEmpty else { return }
+            let seen = views.reversed().enumerated().map { (weight: pow(0.98, Double($0)), view: $1) }
+            let usual = seen.reduce(0) { $0 + $1.weight * $1.view.liking } / seen.reduce(0) { $0 + $1.weight }
+            for (weight, view) in seen { for trait in view.traits { met[trait, default: 0] += weight * (telling[trait] ?? 1) } }
+            for _ in 0..<3 {   // each pass explains what the other traits left over
+                var left: [String: Double] = [:]
+                for (weight, view) in seen {
+                    let miss = view.liking - usual - interest(view.traits)
+                    for trait in view.traits { left[trait, default: 0] += weight * (telling[trait] ?? 1) * (miss + (worth[trait] ?? 0)) }
                 }
+                worth = left.reduce(into: [:]) { $0[$1.key] = 0.5 * (worth[$1.key] ?? 0) + 0.5 * $1.value / (2 + met[$1.key]!) }
             }
         }
 
-        /// -1 to 1, near 0 while little is known.
-        func interest(in reel: Reel) -> Double {
-            reel.traits.reduce(0) { $0 + (liking[$1] ?? 0) } / (2 + familiar(reel))
-        }
-        func familiar(_ reel: Reel) -> Double { reel.traits.reduce(0) { $0 + (met[$1] ?? 0) } }
+        /// How much more or less than usual they should like it, near 0 while little is known.
+        func interest(in reel: Reel) -> Double { interest(reel.traits) }
+        private func interest(_ traits: Set<String>) -> Double { traits.reduce(0) { $0 + (worth[$1] ?? 0) } }
+        /// How much is still unknown about its kind, 0 to 1: a reason to try it.
+        func unknown(_ reel: Reel) -> Double { reel.traits.reduce(0) { $0 + 1 / (1 + (met[$1] ?? 0)) } / Double(max(1, reel.traits.count)) }
     }
 
     /// A word in the learner's deck.
@@ -118,8 +124,6 @@ enum ReelPicker {
 
     /// Reels right for the level that may compete on being enjoyed. More makes the feed more fun and less of a course.
     static let shortlist = 40
-    /// Every so many reels, something unlike what they have seen, to find out whether they like it.
-    static let surprise = 6
 
     /// How well it teaches. Higher is better for this learner right now. Change the numbers here to change the order.
     static func score(_ reel: Reel, for learner: Learner, after last: [Reel] = []) -> Double {
@@ -133,7 +137,7 @@ enum ReelPicker {
         score -= 0.4 * Double(max(0, newWords.lowerBound - new))          // nothing to learn
         score += 0.15 * Double(min(growing, 5))                           // builds on earlier reels
         score += 0.4 * Double(min(practised, 3))                          // brings back their flashcards
-        score += 0.3 * Double(reel.fun)
+        score += 0.6 * Double(reel.fun)
         score -= 0.5 * max(0, (reel.pace ?? 0) - learner.pace)
         if last.last?.user == reel.user { score -= 0.8 } else if last.suffix(4).contains(where: { $0.user == reel.user }) { score -= 0.3 }
         return score
@@ -146,16 +150,28 @@ enum ReelPicker {
         var date: Date, finished: Bool
     }
 
-    /// Every so many reels, one they loved may come back. 0 turns this off.
-    static let rerun = 8
-    static let rest: TimeInterval = 3 * 86_400
+    /// Seen before and worth seeing again: they liked it, didn't skip it last time, and it has rested.
+    static let rest: TimeInterval = 2 * 86_400
+    /// New reels between two that come back, while there are new ones.
+    static let between = 3
 
-    /// The loved reel with the most flashcards to review in it, when it is time for one.
-    static func rerun(from past: [Past], for learner: Learner, now: Date = .now) -> String? {
-        guard rerun > 0, learner.place % rerun == rerun - 1 else { return nil }
-        let due = { (reel: Reel) in reel.words.intersection(learner.practising).count }
-        return past.filter { $0.finished && $0.view.liking >= 0.9 && now.timeIntervalSince($0.date) >= rest && due($0.reel) > 0 }
-            .max { (due($0.reel), $1.date) < (due($1.reel), $0.date) }?.reel.code
+    /// The next reel: a new one, or one they liked earlier when that is the better choice. Nil only when there is neither.
+    /// `except`: those already on their way or on the phone.
+    static func next(from fresh: [Reel], past: [Past], for learner: Learner, after last: [Reel] = [], except taken: Set<String> = [], hook: Bool = false, now: Date = .now) -> String? {
+        let new = plan(1, from: fresh, for: learner, after: last, hook: hook).first.flatMap { code in fresh.first { $0.code == code } }
+        let seen = Set(past.map(\.reel.code)), nearby = taken.union(last.map(\.code))
+        if let new, new.opening != nil || last.suffix(between).contains(where: { seen.contains($0.code) }) { return new.code }
+        // With nothing new left, one from today is better than an empty screen.
+        let back = past.filter { $0.finished && $0.view.liking > 0 && !nearby.contains($0.reel.code) && (new == nil || now.timeIntervalSince($0.date) >= rest) }
+            .map { ($0.reel.code, pull($0.reel, for: learner, after: last, hook: hook) + again($0, now)) }.max { $0.1 < $1.1 }
+        guard let new else { return back?.0 }
+        guard let back, back.1 > pull(new, for: learner, after: last, hook: hook) else { return new.code }
+        return back.0
+    }
+
+    /// What having seen it does to its pull: they liked it, but it is no longer new, most of all shortly after.
+    private static func again(_ past: Past, _ now: Date) -> Double {
+        2 * past.view.liking - 2 - 3 * exp(-now.timeIntervalSince(past.date) / 86_400 / 7)
     }
 
     /// Words of a reel this learner knew: reviewed, studied, or heard in at least two reels.
@@ -165,17 +181,17 @@ enum ReelPicker {
     private static func pull(_ reel: Reel, for learner: Learner, after last: [Reel], hook: Bool) -> Double {
         var pull = score(reel, for: learner, after: last)
         if let before = last.last { pull -= 0.3 * Double(min(2, reel.traits.intersection(before.traits).count)) }
-        if hook { return pull + 0.7 * Double(reel.fun) + 5 * learner.taste.interest(in: reel) }
-        if learner.place % surprise == surprise - 1 { return pull - 0.3 * min(5, learner.taste.familiar(reel)) }
-        return pull + 3 * learner.taste.interest(in: reel)
+        pull += 2 * learner.taste.interest(in: reel)
+        if hook { return pull + 0.7 * Double(reel.fun) }
+        return pull + 3 * learner.taste.unknown(reel)
     }
 
-    /// `hook`: the first one must win them over, when the app opens or after a few skips.
+    /// `hook`: the first one must win them over, after a few skips. It may break into the opening.
     /// The next reels in order: the opening first, then the best for this learner, each chosen as if those before it had been watched.
     static func plan(_ count: Int, from reels: [Reel], for learner: Learner, after last: [Reel] = [], hook: Bool = false) -> [String] {
         var left = reels, learner = learner, last = last, out: [String] = []
         while out.count < count, !left.isEmpty {
-            let opening = left.indices.filter { left[$0].opening != nil }.min { left[$0].opening! < left[$1].opening! }
+            let opening = hook && out.isEmpty ? nil : left.indices.filter { left[$0].opening != nil }.min { left[$0].opening! < left[$1].opening! }
             let suitable = left.indices.map { ($0, score(left[$0], for: learner, after: last)) }.sorted { $0.1 > $1.1 }.prefix(shortlist).map(\.0)
             let next = left.remove(at: opening ?? suitable.map { ($0, pull(left[$0], for: learner, after: last, hook: hook && out.isEmpty)) }.max { $0.1 < $1.1 }!.0)
             out.append(next.code)

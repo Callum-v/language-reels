@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
     @AppStorage(ReelLevel.key) private var level = 0
+    @State private var viewing = ViewingStats(Persistence.load([ViewingStats.Watch].self, from: ViewingStats.file) ?? [])
 
     private var goalBinding: Binding<Int> {
         Binding(get: { incentives.state.dailyGoalXP },
@@ -42,6 +43,20 @@ struct SettingsView: View {
                     }
                 } footer: {
                     Text("Reels are picked with speech at the right speed for you. It goes up by itself as you learn more HSK words.")
+                }
+
+                Section {
+                    LabeledContent("Visits", value: "\(viewing.visits)")
+                    if viewing.visits > 0 {
+                        LabeledContent("Reels a visit", value: String(format: "%.0f", Double(viewing.reels) / Double(viewing.visits)))
+                        LabeledContent("Minutes a visit", value: String(format: "%.1f", viewing.minutes / Double(viewing.visits)))
+                        LabeledContent("Skipped", value: "\(100 * viewing.skipped / viewing.reels)%")
+                    }
+                    if viewing.days > 0 { LabeledContent("Back the next day", value: "\(100 * viewing.cameBack / viewing.days)%") }
+                } header: {
+                    Text("Your viewing")
+                } footer: {
+                    Text("Counted on this phone and sent nowhere.")
                 }
 
                 Section {

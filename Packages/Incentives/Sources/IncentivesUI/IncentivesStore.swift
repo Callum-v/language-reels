@@ -29,6 +29,8 @@ public final class IncentivesStore {
 
     @ObservationIgnored private let fileURL: URL?
     @ObservationIgnored public var clock: () -> Date
+    /// The reel that plays next, in a few words, for the next reminder.
+    @ObservationIgnored public var upNext: String? { didSet { if upNext != oldValue { rescheduleReminders() } } }
     @ObservationIgnored private var reminderTask: Task<Void, Never>?
 
     nonisolated public static var defaultFileURL: URL { URL.documentsDirectory.appending(path: "incentives.json") }
@@ -140,14 +142,14 @@ public final class IncentivesStore {
         // Debounced and serialized: a newer call cancels the pending one, so overlapping
         // reschedules can't interleave.
         let engine = self.engine
-        let now = clock()
+        let now = clock(), upNext = upNext
         let previous = reminderTask
         previous?.cancel()
         reminderTask = Task {
             _ = await previous?.value
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
-            await ReminderScheduler.reschedule(settings: engine.state.reminder, engine: engine, now: now)
+            await ReminderScheduler.reschedule(settings: engine.state.reminder, engine: engine, upNext: upNext, now: now)
         }
         #endif
     }
