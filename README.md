@@ -93,4 +93,4 @@ docs/           clip format and dictionary notes
 - Stroke order: [Make Me a Hanzi](https://github.com/skishore/makemeahanzi), Arphic Public License ([licence texts](Packages/Discover/LICENSES))
 - Synthetic voices: Kokoro-82M v1.1-zh (Apache 2.0) and espeak-ng
 
-No licence is granted for the rest of the code yet.
+The app's own code is under the [MIT licence](LICENSE). The third-party data and models above keep their own licences.
